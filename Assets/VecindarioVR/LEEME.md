@@ -44,7 +44,7 @@ En **Edit > Project Settings > XR Plug-in Management**, activa **OpenXR** en la 
 2. Guarda la escena y presiona **Play**. Axo te saluda en la Bienvenida (estación 0).
 
 ## Cómo funciona
-- **Estaciones:** 0 = Bienvenida (lata y pelota) y 1-8, colocadas en un circuito alrededor del punto de aparición. Puedes mover cualquier estación (el objeto raíz `Estacion N - ...`): las flechas se recalculan solas. Si las flechas atraviesan una casa, agrega objetos vacíos como puntos intermedios en **Camino Desde Anterior** del componente `Estacion`.
+- **Estaciones:** 0 = Bienvenida (lata y pelota) y 1-8, colocadas junto a las casas del vecindario, en lugares planos y despejados. Puedes mover cualquier estación (el objeto raíz `Estacion N - ...`). Las flechas siguen los puntos de `Recorrido Ecologico > Caminos`, calculados con A* para rodear casas, montañas y árboles. Si mueves una estación, vuelve a ejecutar el menú 3 o ajusta esos puntos.
 - **Guía:** flechas verdes en el suelo, un faro amarillo sobre la estación activa y una brújula con la distancia en la vista.
 - **Axo:** explica cada estación al llegar, da pistas si llevas unos 20 s sin avanzar y dice consejos mientras caminas. Los subtítulos aparecen siempre.
 - **Escala:** el vecindario está construido ~5 veces más grande que la escala humana. El jugador VR (componente `EscalaJugadorVR`) y todo lo creado por estos menús se escalan ×5 (`VecindarioVRSetup.Escala`), junto con la gravedad, el alcance de los rayos y el arco del teletransporte.
