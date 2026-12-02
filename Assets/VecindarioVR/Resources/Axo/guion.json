@@ -1,0 +1,233 @@
+{
+    "voz": "Microsoft Sabina Desktop",
+    "velocidad": 0,
+    "estaciones": [
+        {
+            "numero": 0,
+            "titulo": "Bienvenida",
+            "letrero": "¡Bienvenido al Vecindario Ecológico!\n\n• Toma la lata y suéltala.\n• Toma la pelota y lánzala.\n\nDespués sal al vecindario por la plataforma verde.",
+            "llamado": [
+                "¡Hola! Soy Axo, un ajolote, y seré tu guía en el Vecindario Ecológico."
+            ],
+            "intro": [
+                "Aquí aprenderemos a cuidar nuestra ciudad con acciones sencillas.",
+                "Primero, practiquemos. Toma la lata de la mesa y suéltala.",
+                "Después, toma la pelota y lánzala lo más lejos que puedas."
+            ],
+            "pistas": [
+                "Acerca tu mano a la lata y presiona el botón de agarre.",
+                "Para lanzar la pelota, muévela rápido y suéltala a mitad del movimiento."
+            ],
+            "exito": [
+                "¡Muy bien! Ya sabes usar tus manos. ¡Comencemos el recorrido!"
+            ]
+        },
+        {
+            "numero": 1,
+            "titulo": "Separación de residuos",
+            "letrero": "Separar la basura permite reciclarla.\n\n• Verde: orgánicos\n• Azul: papel y cartón\n• Amarillo: plásticos y latas\n• Rojo: vidrio",
+            "llamado": [
+                "¡Es hora de salir al vecindario! Párate en la plataforma verde.",
+                "Afuera, sigue las flechas hasta los botes de colores."
+            ],
+            "intro": [
+                "¡Llegaste a la estación de separación de residuos!",
+                "Cada bote tiene un color. Toma cada residuo y ponlo en el bote correcto.",
+                "Si te equivocas, no pasa nada: el residuo regresará y te diré por qué."
+            ],
+            "pistas": [
+                "Lee el letrero: cada color corresponde a un tipo de residuo.",
+                "Las latas y botellas de plástico van en el bote amarillo.",
+                "Las cáscaras y restos de comida van en el bote verde."
+            ],
+            "exito": [
+                "¡Excelente! Una lata reciclada ahorra mucha energía comparada con fabricar una nueva."
+            ]
+        },
+        {
+            "numero": 2,
+            "titulo": "Composta",
+            "letrero": "Casi la mitad de la basura de una casa es orgánica.\n\nCon ella se hace composta: abono natural para plantas y jardines.",
+            "llamado": [
+                "Ahora vamos a la compostera. ¡Sigue las flechas!"
+            ],
+            "intro": [
+                "Esta es la compostera del vecindario.",
+                "Echa a la compostera los restos de fruta que están en la mesa.",
+                "Cuidado: no todo lo que hay en la mesa es orgánico."
+            ],
+            "pistas": [
+                "Las naranjas y sus restos sí van en la composta.",
+                "La botella de plástico no va aquí. ¡Déjala en la mesa!"
+            ],
+            "exito": [
+                "¡Lo lograste! Esa composta servirá para el árbol que plantaremos después."
+            ]
+        },
+        {
+            "numero": 3,
+            "titulo": "Plantar un árbol",
+            "letrero": "Un árbol adulto puede absorber cerca de 20 kilos de dióxido de carbono al año.\n\nTambién da sombra, refresca la calle y es hogar de aves.",
+            "llamado": [
+                "Sigue las flechas. ¡Vamos a plantar un árbol!"
+            ],
+            "intro": [
+                "Aquí plantaremos un árbol nuevo para el vecindario.",
+                "Toma el arbolito de la mesa y colócalo en el hoyo de tierra.",
+                "Luego toma la regadera e inclínala sobre el árbol para regarlo."
+            ],
+            "pistas": [
+                "Acerca el arbolito al hoyo y suéltalo ahí.",
+                "Para regar, inclina la regadera hacia el árbol como si sirvieras agua."
+            ],
+            "exito": [
+                "¡Mira cómo crece! Gracias a ti, el vecindario tendrá más sombra y aire limpio."
+            ]
+        },
+        {
+            "numero": 4,
+            "titulo": "Ahorro de energía",
+            "letrero": "Apagar lo que no usamos ahorra energía y dinero.\n\nLos focos LED gastan hasta 80 % menos energía que los focos tradicionales.",
+            "llamado": [
+                "Sigue las flechas hasta la casa con las luces encendidas."
+            ],
+            "intro": [
+                "¡Es de día y alguien dejó los faroles encendidos!",
+                "Presiona los tres interruptores del tablero para apagarlos."
+            ],
+            "pistas": [
+                "Los interruptores están en el tablero, junto a los faroles.",
+                "Todavía queda un farol encendido. ¡Apágalo!"
+            ],
+            "exito": [
+                "¡Bien hecho! Ahorraste energía. El sol también puede darnos electricidad con paneles solares."
+            ]
+        },
+        {
+            "numero": 5,
+            "titulo": "Cuidado del agua",
+            "letrero": "Una llave que gotea puede desperdiciar hasta 30 litros de agua al día.\n\nCaptar agua de lluvia ayuda a regar plantas y limpiar.",
+            "llamado": [
+                "¿Escuchas ese goteo? Sigue las flechas."
+            ],
+            "intro": [
+                "Esta llave está goteando y desperdicia agua.",
+                "Ciérrala presionando la perilla roja.",
+                "Después, coloca el tambo azul debajo del canalón para juntar agua de lluvia."
+            ],
+            "pistas": [
+                "La perilla roja está arriba de la llave. Presiónala.",
+                "Lleva el tambo azul justo debajo del tubo del techo y suéltalo."
+            ],
+            "exito": [
+                "¡Perfecto! Cada gota cuenta. Cuidar el agua es cuidar la vida."
+            ]
+        },
+        {
+            "numero": 6,
+            "titulo": "Limpieza del parque",
+            "letrero": "Un parque limpio es de todos.\n\n• Recoge la basura del suelo.\n• Si tienes mascota, recoge sus desechos.\n\n¡Tienes tiempo limitado!",
+            "llamado": [
+                "Vamos al parque. ¡Sigue las flechas!"
+            ],
+            "intro": [
+                "¡Oh, no! Alguien dejó basura tirada en el parque.",
+                "Recoge toda la basura y ponla en el bote. Si terminas rápido, ganas puntos extra.",
+                "No olvides los desechos del perrito. ¡Una mascota responsable empieza por su dueño!"
+            ],
+            "pistas": [
+                "Mira a tu alrededor. Todavía queda basura en el pasto.",
+                "Lleva cada residuo al bote más cercano."
+            ],
+            "exito": [
+                "¡El parque quedó impecable! Ahora todos pueden disfrutarlo."
+            ]
+        },
+        {
+            "numero": 7,
+            "titulo": "Entrega al camión",
+            "letrero": "Cuando la basura está separada, el camión la lleva a reciclar o a composta.\n\nSaca la basura solo cuando pase el camión.",
+            "llamado": [
+                "El camión de basura está por llegar. ¡Sigue las flechas hasta la parada!"
+            ],
+            "intro": [
+                "Aquí se detiene el camión de basura del vecindario.",
+                "Sube las tres bolsas separadas a la parte de atrás del camión."
+            ],
+            "pistas": [
+                "Las bolsas están junto al camión. Llévalas a la parte trasera.",
+                "Suelta cada bolsa justo detrás del camión."
+            ],
+            "exito": [
+                "¡Gracias! Así la basura llega al lugar correcto y no termina en la calle."
+            ]
+        },
+        {
+            "numero": 8,
+            "titulo": "Parada del eco-bus",
+            "letrero": "El transporte público y la bicicleta contaminan menos que el auto.\n\nSube al eco-bus para regresar a la plaza.",
+            "llamado": [
+                "¡Última estación! Sigue las flechas hasta la parada del eco-bus."
+            ],
+            "intro": [
+                "Esta es la parada del eco-bus.",
+                "Usar transporte público reduce el tráfico y la contaminación.",
+                "Párate en la plataforma para regresar a la plaza."
+            ],
+            "pistas": [
+                "La plataforma brillante es la parada. Camina hasta ella."
+            ],
+            "exito": [
+                "¡Llegamos de regreso al punto de partida!"
+            ]
+        }
+    ],
+    "consejos": [
+        "¿Sabías que una botella de plástico puede tardar cientos de años en degradarse?",
+        "Llevar tu propia bolsa de tela al mercado evita muchas bolsas de plástico.",
+        "Desconectar los aparatos que no usas también ahorra energía.",
+        "Cerrar la llave mientras te lavas los dientes ahorra varios litros de agua.",
+        "Caminar o usar bicicleta para distancias cortas es bueno para ti y para el planeta.",
+        "Las abejas y las mariposas polinizan las plantas. ¡Cuidemos las flores!",
+        "Reparar y reutilizar las cosas es aún mejor que reciclarlas.",
+        "Los ajolotes como yo vivimos en canales de agua limpia. ¡Cuidar el agua también me cuida a mí!"
+    ],
+    "generales": [
+        {
+            "id": "gen_aun_no",
+            "texto": "¡Espera! Primero terminemos la estación en la que estamos."
+        },
+        {
+            "id": "gen_final_1",
+            "texto": "¡Felicidades! Completaste todo el recorrido del Vecindario Ecológico."
+        },
+        {
+            "id": "gen_final_2",
+            "texto": "Ahora eres oficialmente un Ciudadano Ecológico. ¡Gracias por cuidar nuestra ciudad!"
+        },
+        {
+            "id": "gen_fallo",
+            "texto": "Mmm, ese no es su lugar. ¡Inténtalo otra vez!"
+        },
+        {
+            "id": "gen_pista_organico",
+            "texto": "Los restos de comida van en el bote verde."
+        },
+        {
+            "id": "gen_pista_papel",
+            "texto": "El papel y el cartón van en el bote azul."
+        },
+        {
+            "id": "gen_pista_plastico",
+            "texto": "Las latas y botellas de plástico van en el bote amarillo."
+        },
+        {
+            "id": "gen_pista_vidrio",
+            "texto": "Las botellas de vidrio van en el bote rojo."
+        },
+        {
+            "id": "gen_compost_no",
+            "texto": "En la composta solo van residuos orgánicos, como restos de fruta."
+        }
+    ]
+}
