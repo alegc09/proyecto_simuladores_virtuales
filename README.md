@@ -51,7 +51,7 @@ Usa el menú **Vecindario VR > Usar jugador de escritorio (ajolote)**. Para regr
    - Si llevas un rato sin avanzar, Axo te da una **pista**.
    - Un **contador** en pantalla muestra el progreso (por ejemplo, "Residuos separados: 2 de 6").
    - Al completarla ganas **puntos** y se activa la siguiente.
-4. **Eco-bus (estación 8).** Te regresa al inicio y aparece el **certificado de Ciudadano Ecológico** con tu puntuación.
+4. **Eco-bus (estación 8).** Un autobús eléctrico (energía solar y eólica) espera en la parada. Al pararte en la plataforma junto a la puerta, **subes al autobús**, que te lleva de regreso a la bienvenida mientras Axo explica los beneficios del transporte público con energía renovable. Al bajar aparece el **certificado de Ciudadano Ecológico** con tu puntuación.
 
 Mientras caminas entre estaciones, Axo comparte **consejos ecológicos**.
 
@@ -67,7 +67,7 @@ Mientras caminas entre estaciones, Axo comparte **consejos ecológicos**.
 | 5 | Cuidado del agua | Cerrar la llave que gotea y poner el tambo azul bajo el canalón para juntar lluvia | Botón + socket |
 | 6 | Limpieza del parque | Recoger 5 basuras y 2 desechos del perrito. Si terminas en menos de 2 minutos ganas puntos extra | Agarre + temporizador |
 | 7 | Entrega al camión | Subir 3 bolsas al camión; al terminar toca la bocina y se va | Agarre + zona receptora |
-| 8 | Parada del eco-bus | Subir a la plataforma para regresar al inicio | Teletransporte |
+| 8 | Viaje en el eco-bus | Subir al autobús y viajar de regreso al inicio | Plataforma + animación de viaje |
 
 ---
 
@@ -123,6 +123,10 @@ Las mecánicas, las estaciones y los caminos se generan automáticamente con est
 | **1. Importar Starter Assets y Simulador XR** | Importa los samples de XR Interaction Toolkit |
 | **2. Crear mecánicas VR en la escena abierta** | Crea la zona de prácticas cerca del inicio del ajolote, en terreno plano, y el XR Origin escalado |
 | **3. Crear recorrido ecológico (estaciones)** | Crea las 9 estaciones con sus actividades y letreros, y traza los caminos |
+| **4. Cambiar a eco-bus** | Con el prefab del autobús seleccionado en Project: cambia el camión que recorre el mapa por el eco-bus y rehace la estación 8 (parada, viaje y ruta) |
+| **Girar modelo del eco-bus 180°** | Por si el modelo del autobús quedó avanzando en reversa |
+| **Agregar interior al eco-bus** | Rehace el interior del autobús (piso, asientos, ventanales, luz) sin tocar la ruta |
+| **5. Poner el inicio en la casa seleccionada** | Con la casa del equipo seleccionada en Hierarchy: el jugador empieza dentro de ella y las flechas lo llevan desde su salida a la Bienvenida |
 | **Generar voces de Axo** | Regenera los audios que cambiaron en el guion |
 | **Revisar validación XR** | Lista y corrige las reglas de Project Validation |
 | **Usar jugador VR / de escritorio** | Cambia entre el XR Origin y el ajolote |
@@ -132,6 +136,7 @@ Al crear el recorrido:
 - Se evitan las **montañas**: son modelos sin colisión, así que se les agregan colisiones temporales solo mientras se calcula y no se guardan.
 - Las flechas siguen un **camino calculado con A\*** que rodea casas, montañas y árboles (objetos `Caminos` dentro de `Recorrido Ecologico`).
 - El camión de la estación 7 busca una posición donde no choque con nada.
+- El eco-bus de la estación 8 se estaciona en un lugar libre junto a la parada, y su ruta de regreso se calcula con A\* **solo sobre la carretera** (superficies de EasyRoads3D), por el carril derecho y sin vueltas en U (objeto `Ruta eco-bus`). La parada y la estación 8 se colocan en la orilla de la carretera más cercana. El camión de basura que daba vueltas queda **desactivado** (no borrado) y lo sustituye `Eco-bus (ruta)`.
 
 > Volver a ejecutar los menús 2 o 3 **reemplaza** lo que haya; se pierden los ajustes hechos a mano en esas partes.
 
@@ -149,6 +154,10 @@ Assets/VecindarioVR/
 │   ├── VecindarioVRSetup.cs        Paso 1 y 2, utilidades y escala
 │   ├── VecindarioRecorridoSetup.cs Paso 3: estaciones, actividades y ubicación
 │   ├── CaminosRecorrido.cs         Búsqueda de caminos (A*) para las flechas
+│   ├── VecindarioEcoBusInterior.cs Interior del eco-bus (el modelo descargado es sólo la carrocería)
+│   ├── VecindarioEcoBusSetup.cs    Paso 4: eco-bus de ruta y estación 8
+│   ├── CaminoPorCalles.cs          Rutas por la carretera (A* sobre EasyRoads3D)
+│   ├── VecindarioInicioSetup.cs    Paso 5: inicio en la casa del equipo
 │   └── VecindarioValidacionXR.cs   Revisión de Project Validation
 ├── Scripts/
 │   ├── VRPlatformTeleporter.cs     Teletransporte por plataforma (guía, actividad 3)
@@ -162,6 +171,7 @@ Assets/VecindarioVR/
 │       ├── ActividadInterruptores.cs                        (estación 4)
 │       ├── ActividadAgua.cs                                 (estación 5)
 │       ├── CamionSeVa.cs                                    (estación 7)
+│       ├── ViajeEcoBus.cs                                   (estación 8)
 │       └── ActividadBienvenida.cs                           (estación 0)
 ├── Resources/Axo/
 │   ├── guion.json                  Textos de Axo y letreros

@@ -164,21 +164,21 @@
         },
         {
             "numero": 8,
-            "titulo": "Parada del eco-bus",
-            "letrero": "El transporte público y la bicicleta contaminan menos que el auto.\n\nSube al eco-bus para regresar a la plaza.",
+            "titulo": "Viaje en el eco-bus",
+            "letrero": "Este autobús es eléctrico: se carga con energía del sol y del viento, y no echa humo.\n\nPárate en la plataforma para subir y regresar a la plaza.",
             "llamado": [
                 "¡Última estación! Sigue las flechas hasta la parada del eco-bus."
             ],
             "intro": [
                 "Esta es la parada del eco-bus.",
-                "Usar transporte público reduce el tráfico y la contaminación.",
-                "Párate en la plataforma para regresar a la plaza."
+                "Este autobús funciona con energía renovable: electricidad del sol y del viento.",
+                "Párate en la plataforma junto a la puerta para subir. ¡Nos llevará de regreso a la plaza!"
             ],
             "pistas": [
-                "La plataforma brillante es la parada. Camina hasta ella."
+                "La plataforma brillante junto a la puerta del autobús es la parada. Párate en ella para subir."
             ],
             "exito": [
-                "¡Llegamos de regreso al punto de partida!"
+                "¡Llegamos de regreso a la plaza! Gracias por viajar en el eco-bus."
             ]
         }
     ],
@@ -228,6 +228,30 @@
         {
             "id": "gen_compost_no",
             "texto": "En la composta solo van residuos orgánicos, como restos de fruta."
+        },
+        {
+            "id": "bus_viaje_0",
+            "texto": "¡Bienvenido a bordo! Este autobús es eléctrico y se carga con energía solar y del viento."
+        },
+        {
+            "id": "bus_viaje_1",
+            "texto": "Como no quema gasolina, no saca humo ni gases que calientan el planeta."
+        },
+        {
+            "id": "bus_viaje_2",
+            "texto": "Además es muy silencioso, así que hay menos ruido en las calles del vecindario."
+        },
+        {
+            "id": "bus_viaje_3",
+            "texto": "En un solo autobús caben más de cuarenta personas. ¡Son muchos autos menos en la calle!"
+        },
+        {
+            "id": "bus_viaje_4",
+            "texto": "Menos autos significa menos tráfico, aire más limpio y calles más seguras."
+        },
+        {
+            "id": "bus_viaje_5",
+            "texto": "Cuando puedas, elige el transporte público, la bicicleta o caminar. ¡El planeta te lo agradece!"
         }
     ]
 }

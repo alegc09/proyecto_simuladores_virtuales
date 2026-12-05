@@ -218,7 +218,10 @@ public static class VecindarioRecorridoSetup
                 case 5: Agua(go.transform, est); break;
                 case 6: Parque(go.transform, est); break;
                 case 7: Camion(go.transform, est); break;
-                case 8: EcoBus(go.transform, est, raiz.transform, zt); break;
+                case 8:
+                    string aviso = VecindarioEcoBusSetup.ConstruirEstacion(go.transform, est, raiz.transform, zt);
+                    if (!string.IsNullOrEmpty(aviso)) Debug.LogWarning("[Vecindario VR] " + aviso);
+                    break;
             }
 
             estaciones.Add(est);
@@ -648,40 +651,6 @@ public static class VecindarioRecorridoSetup
         act.requeridos = requeridos.ToArray();
         act.etiqueta = "Bolsas entregadas";
         UnityEventTools.AddVoidPersistentListener(act.alTerminar, seVa.Irse);
-    }
-
-    /// <summary>8 · Parada del eco-bus: subir a la plataforma regresa al jugador a la bienvenida y termina el recorrido.</summary>
-    private static void EcoBus(Transform t, Estacion est, Transform raiz, Transform zona)
-    {
-        GameObject g = S.Grupo("Actividad - Eco-bus", t);
-        Caja(g.transform, t, "Techo", 0f, 2.4f, 5.3f, new Vector3(3.2f, 0.1f, 1.5f), mVerde);
-        Caja(g.transform, t, "Pared", 0f, 1.2f, 5.95f, new Vector3(3.2f, 2.4f, 0.06f), mVidrio);
-        Caja(g.transform, t, "Poste izq", -1.55f, 1.2f, 4.6f, new Vector3(0.08f, 2.4f, 0.08f), mMetal);
-        Caja(g.transform, t, "Poste der", 1.55f, 1.2f, 4.6f, new Vector3(0.08f, 2.4f, 0.08f), mMetal);
-        Caja(g.transform, t, "Banca", 0f, 0.45f, 5.6f, new Vector3(2.4f, 0.08f, 0.45f), mMadera);
-        S.Etiqueta(g.transform, "<color=#7CFF7C><b>ECO-BUS</b></color>\n<size=60%>Súbete a la plataforma</size>",
-            P(t, 0f, 2.95f, 5.3f), t.rotation);
-
-        // Plataforma
-        Vector3 pp = P(t, 0f, 0f, 3.2f);
-        GameObject plataforma = new GameObject("Plataforma eco-bus");
-        plataforma.transform.SetParent(g.transform, false);
-        plataforma.transform.SetPositionAndRotation(pp, t.rotation);
-        BoxCollider trigger = plataforma.AddComponent<BoxCollider>();
-        trigger.isTrigger = true;
-        trigger.center = new Vector3(0f, 1f, 0f);
-        trigger.size = new Vector3(1.6f, 2f, 1.6f);
-        S.PlataformaVisual(plataforma.transform, pp, t.rotation, mPlataforma);
-
-        // Destino: frente a la mesa de bienvenida, como al inicio.
-        GameObject regreso = new GameObject("Regreso eco-bus");
-        regreso.transform.SetParent(raiz, false);
-        regreso.transform.SetPositionAndRotation(S.EnSuelo(zona, new Vector3(0f, 0f, -2.3f)), zona.rotation);
-
-        VRPlatformTeleporter tp = plataforma.AddComponent<VRPlatformTeleporter>();
-        tp.destinationPoint = regreso.transform;
-        tp.requiereEstacion = est;
-        UnityEventTools.AddVoidPersistentListener(tp.alTeletransportar, est.Completar);
     }
 
     // ------------------------------------------------------------------
