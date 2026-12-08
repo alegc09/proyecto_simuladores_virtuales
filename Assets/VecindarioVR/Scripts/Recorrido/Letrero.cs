@@ -22,7 +22,9 @@ public class Letrero : MonoBehaviour
     {
         if (numeroEstacion < 0) return;
         EstacionGuion e = GuionAxo.Estacion(numeroEstacion);
-        if (e != null) Configurar($"{e.numero}. {e.titulo}", e.letrero);
+        if (e == null) return;
+        // La bienvenida (estación 0) es la práctica: no lleva número.
+        Configurar(e.numero == 0 ? e.titulo : $"{e.numero}. {e.titulo}", e.letrero);
     }
 
     public void Configurar(string textoTitulo, string textoCuerpo)

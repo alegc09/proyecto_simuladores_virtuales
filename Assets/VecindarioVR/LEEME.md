@@ -19,7 +19,6 @@ Para regresar a VR: **Vecindario VR > Usar jugador VR (XR Origin)**.
 | 2.2 `dice_blue` | **Pelota** (`Throw Actividad 2 2`) | Sphere Collider con material de rebote, Rigidbody *Continuous Dynamic*, XR Grab Interactable *Velocity Tracking*, Throw On Detach activado, Throw Velocity Scale = 1 |
 | 2.3 `crown` → `piggy_bank` | **Bolsa de basura** → **Bote de basura** (`Joint Actividad 2 3`) | `Bolsa_Socket_Point` con Sphere Collider *Is Trigger* (r = 0.35) y XR Socket Interactor; la bolsa tiene XR Grab Interactable. Ambos usan la capa de interacción *Default* |
 | 2.4 Pulsador + `Alarm` | **Botón rojo** (`PushButton Actividad 2 4`) | Audio Source en la raíz con la alarma del camión y *Play On Awake* desactivado; `EmergencyStop` con XR Simple Interactable: **Select Entered → AudioSource.Play()**, y XR Poke Filter para presionarlo con el dedo |
-| 3 Teletransporte | **Teleport Entrada** → **Teleport Destino** (`Teleport Actividad 3`) | La entrada tiene un Box Collider *Is Trigger*, un Teleportation Anchor y `VRPlatformTeleporter.cs`, con Destination Point = `Target_SpawnPoint`. El XR Origin lleva el Tag **Player** |
 
 La Lata, la Pelota y la Bolsa tienen `ReaparecerSiCae.cs`: si caen bajo el terreno o se alejan más de 60 m, regresan a su lugar.
 
@@ -28,7 +27,7 @@ La Lata, la Pelota y la Bolsa tienen `ReaparecerSiCae.cs`: si caen bajo el terre
 - **Tab**: cambiar entre la cabeza, el control izquierdo y el derecho (también **[** / **]** / **H**)
 - **G**: agarrar (grip) · **T**: gatillo (trigger) · **I J K L**: palanca (joystick) del control
 - **R**: reiniciar la posición de los dispositivos
-- Teletransporte: con el control derecho, empuja la palanca hacia adelante (**I**), apunta a una plataforma y suelta. También puedes caminar hasta la plataforma verde.
+- La zona de prácticas ya no tiene teletransporte: al terminarla, el jugador sale caminando siguiendo las flechas.
 
 En modo VR se desactivan los atajos **E** (Mapita), **Q** (menú) y **R** (volver), porque el simulador usa esas teclas.
 

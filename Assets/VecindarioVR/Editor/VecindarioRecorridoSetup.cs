@@ -228,10 +228,6 @@ public static class VecindarioRecorridoSetup
             anterior = pos;
         }
 
-        // La plataforma verde de la zona lleva a la estación 1 (y solo funciona cuando toca ir allá).
-        Estacion est1 = estaciones.Find(e => e.numero == 1);
-        if (est1 != null) ConectarTeleportInicial(zt, est1);
-
         gestor.estaciones = estaciones;
         int sinCamino = TrazarCaminos(raiz.transform, zt, estaciones, alturaPueblo);
 
@@ -258,6 +254,9 @@ public static class VecindarioRecorridoSetup
     // Actividades
     // ------------------------------------------------------------------
 
+    /// <summary>El modelo de los botes de colores tiene el texto impreso hacia su +Z (lejos del jugador): se gira 180° para que lo vea el jugador.</summary>
+    internal static readonly Quaternion GiroBote = Quaternion.Euler(0f, 180f, 0f);
+
     /// <summary>1 · Separación de residuos: 6 residuos en la mesa, 4 botes de colores.</summary>
     private static void Separacion(Transform t, Estacion est)
     {
@@ -276,7 +275,7 @@ public static class VecindarioRecorridoSetup
             Vector3 pb = P(t, xs[i], 0f, 4.4f);
             GameObject bote = S.Modelo(S.RutaHash + $"Recycle bin/Recycle 1 bin {botes[i].color}.prefab",
                 "Bote " + botes[i].texto.Replace("\n", " "), 1.1f * K, false, PrimitiveType.Cylinder, mRespaldo,
-                g.transform, pb, t.rotation, out _);
+                g.transform, pb, t.rotation * GiroBote, out _);
             float tope = S.Limites(bote).max.y;
             Receptor r = CrearReceptor(g.transform, "Receptor " + botes[i].tipo, new Vector3(pb.x, tope + 0.3f * K, pb.z),
                 t.rotation, new Vector3(0.85f, 0.8f, 0.85f), est, botes[i].tipo);
@@ -657,27 +656,6 @@ public static class VecindarioRecorridoSetup
     // Piezas
     // ------------------------------------------------------------------
 
-    private static void ConectarTeleportInicial(Transform zona, Estacion est1)
-    {
-        VRPlatformTeleporter tp = zona.GetComponentInChildren<VRPlatformTeleporter>(true);
-        GameObject destino = S.BuscarPorNombre("Teleport Destino");
-        if (tp == null || tp.destinationPoint == null || destino == null)
-        {
-            Debug.LogWarning("[Vecindario VR] No encontré la plataforma de teletransporte de la zona; la estación 1 se alcanza caminando.");
-            return;
-        }
-
-        // El destino queda justo antes de la estación 1, mirando hacia su actividad.
-        Transform t1 = est1.transform;
-        Undo.RecordObject(destino.transform, "Mover destino");
-        destino.transform.SetPositionAndRotation(P(t1, 0f, 0f, -2.5f), t1.rotation); // el punto de llegada es hijo del destino
-
-        Undo.RecordObject(tp, "Conectar teletransporte");
-        tp.requiereEstacion = est1;
-        est1.caminoDesdeAnterior = new[] { tp.transform, tp.destinationPoint };
-        EditorUtility.SetDirty(tp);
-    }
-
     private static GameObject CrearCamion(Transform padre, Transform t)
     {
         GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(RutaCamion);
@@ -1010,7 +988,6 @@ public static class VecindarioRecorridoSetup
             EditorUtility.DisplayProgressBar("Vecindario VR", $"Trazando caminos ({i} de {estaciones.Count - 1})...",
                 i / (float)estaciones.Count);
 
-            // La estación 1 empieza en el destino del teletransporte (ya está en su camino).
             var previos = new List<Transform>();
             Vector3 desde = estaciones[i - 1].transform.position;
             if (e.caminoDesdeAnterior != null && e.caminoDesdeAnterior.Length > 0)
@@ -1039,6 +1016,59 @@ public static class VecindarioRecorridoSetup
         }
         EditorUtility.ClearProgressBar();
         return fallas;
+    }
+
+    /// <summary>
+    /// Recalcula sólo el tramo de flechas que va de 'anterior' a 'hacia' (objeto "Caminos > Camino N").
+    /// Devuelve false si no hubo camino libre (entonces las flechas van en línea recta).
+    /// </summary>
+    internal static bool RetrazarCamino(Transform raiz, Transform zona, Estacion anterior, Estacion hacia)
+    {
+        List<Collider> temporales = S.CollidersTemporales();
+        try
+        {
+            Physics.SyncTransforms();
+            arboles = ArbolesDelTerreno();
+            float alturaPueblo = S.AlturaTerreno(zona.position);
+            if (float.IsNaN(alturaPueblo)) alturaPueblo = zona.position.y;
+
+            var propios = new HashSet<Collider>(raiz.GetComponentsInChildren<Collider>(true));
+            propios.UnionWith(zona.GetComponentsInChildren<Collider>(true));
+            var buscador = new CaminosRecorrido(1.5f * K, 0.5f * K, 2f * K, alturaPueblo, 0.8f * K, propios,
+                (c, m) => !SinArboles(c, m, Quaternion.identity));
+
+            Transform contenedor = raiz.Find("Caminos");
+            if (contenedor == null)
+            {
+                contenedor = S.Grupo("Caminos", raiz).transform;
+                Undo.RegisterCreatedObjectUndo(contenedor.gameObject, "Crear caminos");
+            }
+            Transform viejo = contenedor.Find($"Camino {hacia.numero}");
+            if (viejo != null) Undo.DestroyObjectImmediate(viejo.gameObject);
+
+            Undo.RecordObject(hacia, "Recalcular camino");
+            List<Vector3> puntos = buscador.Buscar(anterior.transform.position, hacia.transform.position);
+            var lista = new List<Transform>();
+            if (puntos != null)
+            {
+                GameObject tramo = S.Grupo($"Camino {hacia.numero}", contenedor);
+                Undo.RegisterCreatedObjectUndo(tramo, "Crear camino");
+                tramo.transform.SetSiblingIndex(Mathf.Min(hacia.numero - 1, contenedor.childCount - 1));
+                for (int k = 0; k < puntos.Count; k++)
+                {
+                    GameObject punto = S.Grupo($"Punto {k + 1}", tramo.transform);
+                    punto.transform.position = puntos[k];
+                    lista.Add(punto.transform);
+                }
+            }
+            hacia.caminoDesdeAnterior = lista.ToArray();
+            EditorUtility.SetDirty(hacia);
+            return puntos != null;
+        }
+        finally
+        {
+            S.QuitarCollidersTemporales(temporales);
+        }
     }
 
     /// <summary>Límites de las casas (House1..N), ordenadas por recorrido del vecino más cercano.</summary>

@@ -5,7 +5,7 @@
         {
             "numero": 0,
             "titulo": "Bienvenida",
-            "letrero": "¡Bienvenido al Vecindario Ecológico!\n\n• Toma la lata y suéltala.\n• Toma la pelota y lánzala.\n\nDespués sal al vecindario por la plataforma verde.",
+            "letrero": "¡Bienvenido al Vecindario Ecológico!\n\n• Toma la lata y suéltala.\n• Toma la pelota y lánzala.\n\nDespués sigue las flechas verdes para salir al vecindario.",
             "llamado": [
                 "¡Hola! Soy Axo, un ajolote, y seré tu guía en el Vecindario Ecológico."
             ],
@@ -27,8 +27,8 @@
             "titulo": "Separación de residuos",
             "letrero": "Separar la basura permite reciclarla.\n\n• Verde: orgánicos\n• Azul: papel y cartón\n• Amarillo: plásticos y latas\n• Rojo: vidrio",
             "llamado": [
-                "¡Es hora de salir al vecindario! Párate en la plataforma verde.",
-                "Afuera, sigue las flechas hasta los botes de colores."
+                "¡Es hora de salir al vecindario! Sigue las flechas verdes del suelo.",
+                "Te llevarán hasta los botes de colores."
             ],
             "intro": [
                 "¡Llegaste a la estación de separación de residuos!",
@@ -193,6 +193,22 @@
         "Los ajolotes como yo vivimos en canales de agua limpia. ¡Cuidar el agua también me cuida a mí!"
     ],
     "generales": [
+        {
+            "id": "solar_0",
+            "texto": "¡Mira hacia arriba! Esa casa tiene paneles solares en el techo."
+        },
+        {
+            "id": "solar_1",
+            "texto": "Los paneles convierten la luz del sol en electricidad, sin humo y sin ruido."
+        },
+        {
+            "id": "solar_2",
+            "texto": "La energía del sol y del viento es renovable: no se acaba y no contamina el aire."
+        },
+        {
+            "id": "solar_3",
+            "texto": "Además, la familia ahorra dinero en su recibo de luz. ¡Todos ganamos!"
+        },
         {
             "id": "gen_aun_no",
             "texto": "¡Espera! Primero terminemos la estación en la que estamos."

@@ -28,7 +28,6 @@ guiado por **Axo**, un ajolote que narra con voz sintética y subtítulos.
 | **R** | Reiniciar la posición de los controles |
 | **F2** | *(solo en el editor)* Completar la estación actual, para probar rápido |
 
-Para teletransportarte, selecciona el control derecho, empuja la palanca hacia adelante (**I**), apunta a una plataforma y suelta.
 
 ### Con un visor real
 1. En **Edit > Project Settings > XR Plug-in Management**, activa **OpenXR** en la pestaña de PC.
@@ -43,7 +42,7 @@ Usa el menú **Vecindario VR > Usar jugador de escritorio (ajolote)**. Para regr
 ## Cómo funciona el recorrido
 
 1. **Bienvenida (estación 0).** Apareces frente a una mesa. Axo te enseña lo básico: agarrar y soltar la lata, y lanzar la pelota.
-2. **Plataforma verde.** Al pararte en ella te teletransporta a la estación 1.
+2. **Salida al vecindario.** Al terminar la práctica, las flechas verdes del suelo te llevan caminando a la estación 1.
 3. **Estaciones 1 a 8.** Están repartidas junto a las casas del vecindario. En cada una:
    - Axo te llama, y **flechas verdes en el suelo** te llevan rodeando las casas.
    - Un **faro amarillo** marca la estación activa, y una **brújula** en tu vista indica la distancia.
@@ -53,7 +52,7 @@ Usa el menú **Vecindario VR > Usar jugador de escritorio (ajolote)**. Para regr
    - Al completarla ganas **puntos** y se activa la siguiente.
 4. **Eco-bus (estación 8).** Un autobús eléctrico (energía solar y eólica) espera en la parada. Al pararte en la plataforma junto a la puerta, **subes al autobús**, que te lleva de regreso a la bienvenida mientras Axo explica los beneficios del transporte público con energía renovable. Al bajar aparece el **certificado de Ciudadano Ecológico** con tu puntuación.
 
-Mientras caminas entre estaciones, Axo comparte **consejos ecológicos**.
+Mientras caminas entre estaciones, Axo comparte **consejos ecológicos**. Al pasar cerca de una casa con **paneles solares**, Axo explica los beneficios de la energía renovable (una vez por partida, sin interrumpir actividades).
 
 ### Las actividades
 
@@ -92,7 +91,6 @@ Basadas en la *Guía técnica: Físicas e interacciones VR en Unity*:
 | 2.2 Lanzamiento | **Pelota**: *Velocity Tracking*, material de rebote, *Throw On Detach* |
 | 2.3 Socket | **Bolsa de basura** → **Bote** con XR Socket Interactor |
 | 2.4 Botón con alarma | **Botón rojo**: XR Simple Interactable + Poke Filter → reproduce la alarma |
-| 3 Teletransporte | **Plataforma verde** con `VRPlatformTeleporter.cs` (detecta al jugador con Tag *Player*) |
 
 ### 3. Escala del mundo
 El vecindario está construido unas **5 veces más grande que la escala humana**: casas, personas, perros y camión.
@@ -128,6 +126,10 @@ Las mecánicas, las estaciones y los caminos se generan automáticamente con est
 | **Agregar interior al eco-bus** | Rehace el interior del autobús (piso, asientos, ventanales, luz) sin tocar la ruta |
 | **5. Poner el inicio en la casa seleccionada** | Con la casa del equipo seleccionada en Hierarchy: el jugador empieza dentro de ella y las flechas lo llevan desde su salida a la Bienvenida |
 | **Generar voces de Axo** | Regenera los audios que cambiaron en el guion |
+| **6. Poner paneles solares en casas** | Coloca el panel solar (`Assets/solar-panel`) sobre el techo de algunas casas, siguiendo su inclinación. Usa las casas seleccionadas en Hierarchy o, si no hay, una sí y una no (House1, House3…). Volver a usarlo reemplaza los paneles |
+| **7. NPCs caminando por el vecindario** | Con personajes de Mixamo (FBX *With Skin*, animación *Walking* con *In Place*): los configura como Humanoid, les pone sus texturas y los hace caminar en circuito por la orilla de las calles. Usa los FBX seleccionados en Project o todos los `*_Walking.fbx`. Volver a usarlo reemplaza a los NPCs |
+| **8. Ajustar tamaño de casas y objetos** | Mide casas y objetos del pueblo en metros "humanos" (el jugador está a escala ×5) y los ajusta a una altura realista (casas de 5 a 8 m, postes 5 m, botes 1 m…). Muestra la lista antes de aplicar y vuelve a acomodar los paneles solares |
+| **Corregir zona de prácticas y estación 1** | Aplica a la escena ya armada: etiquetas de la práctica sin números y sin encimarse, quita el teletransporte (recalcula las flechas a la estación 1) y gira los botes de colores para que su texto mire al jugador |
 | **Revisar validación XR** | Lista y corrige las reglas de Project Validation |
 | **Usar jugador VR / de escritorio** | Cambia entre el XR Origin y el ajolote |
 
@@ -158,9 +160,13 @@ Assets/VecindarioVR/
 │   ├── VecindarioEcoBusSetup.cs    Paso 4: eco-bus de ruta y estación 8
 │   ├── CaminoPorCalles.cs          Rutas por la carretera (A* sobre EasyRoads3D)
 │   ├── VecindarioInicioSetup.cs    Paso 5: inicio en la casa del equipo
+│   ├── VecindarioPanelesSolares.cs Paso 6: paneles solares en los techos
+│   ├── VecindarioNPCs.cs           Paso 7: NPCs caminando por las calles
+│   ├── VecindarioEscalas.cs        Paso 8: tamaño realista de casas y objetos
 │   └── VecindarioValidacionXR.cs   Revisión de Project Validation
 ├── Scripts/
-│   ├── VRPlatformTeleporter.cs     Teletransporte por plataforma (guía, actividad 3)
+│   ├── VRPlatformTeleporter.cs     Teletransporte por plataforma (ya no se usa en la zona de prácticas)
+│   ├── NPCCaminante.cs             NPC que recorre un circuito con la animación de caminar
 │   ├── ReaparecerSiCae.cs
 │   ├── EscalaJugadorVR.cs          Escala ×5 del jugador VR
 │   └── Recorrido/                  Axo, HUD, estaciones y actividades
@@ -172,6 +178,7 @@ Assets/VecindarioVR/
 │       ├── ActividadAgua.cs                                 (estación 5)
 │       ├── CamionSeVa.cs                                    (estación 7)
 │       ├── ViajeEcoBus.cs                                   (estación 8)
+│       ├── AvisoPanelesSolares.cs                           (Axo habla de energía renovable junto a los paneles)
 │       └── ActividadBienvenida.cs                           (estación 0)
 ├── Resources/Axo/
 │   ├── guion.json                  Textos de Axo y letreros

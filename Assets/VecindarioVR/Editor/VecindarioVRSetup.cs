@@ -11,14 +11,13 @@ using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Filtering;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
-using UnityEngine.XR.Interaction.Toolkit.Locomotion.Teleportation;
 using PMSample = UnityEditor.PackageManager.UI.Sample;
 
 /// <summary>
 /// Herramienta de editor que monta en la escena abierta las mecánicas de la
 /// "Guía técnica: Físicas e interacciones VR" adaptadas al vecindario:
-///   2.1 Agarre (Lata) · 2.2 Lanzamiento (Pelota) · 2.3 Socket (Bolsa → Bote)
-///   2.4 Botón con alarma · 3 Teletransporte entre plataformas.
+///   Agarre (Lata) · Lanzamiento (Pelota) · Socket (Bolsa → Bote) · Botón con alarma.
+/// (El teletransporte por plataforma se quitó: el jugador sale caminando, siguiendo las flechas.)
 /// Menú: Vecindario VR.
 /// </summary>
 public static class VecindarioVRSetup
@@ -40,6 +39,13 @@ public static class VecindarioVRSetup
     internal const string RutaLata = RutaHash + "Garbage/Canned/Soda/Soda can 1 red.prefab";
     internal const string RutaBolsa = RutaHash + "Trash bags/Trash bag 1/Trash bag 1 clean black.prefab";
     internal const string RutaBote = RutaHash + "Trash bin 1/Trash bin 1.prefab";
+
+    // Distribución de la mesa de prácticas (metros humanos, eje X local de la zona).
+    // Los objetos van separados lo suficiente para que sus etiquetas no se encimen.
+    internal const float XLata = -0.9f, XPelota = 0f, XBolsa = 0.9f;
+    internal const float AltoEtiquetaMesa = 0.7f;   // sobre la mesa
+    internal const float AnchoEtiquetaMesa = 0.85f; // menor que la separación entre objetos (0.9)
+    internal const float AnchoEtiquetaSocket = 1.3f, AnchoEtiquetaBoton = 1.0f;
 
     internal static readonly string[] NombresSimulador = { "XR Interaction Simulator", "XR Device Simulator" };
 
@@ -208,8 +214,6 @@ public static class VecindarioVRSetup
         Material matPlaca = Mat("VR_PlacaAmarilla", new Color(0.95f, 0.78f, 0.1f));
         Material matBoton = Mat("VR_BotonRojo", new Color(0.85f, 0.05f, 0.05f), 0.7f, true);
         Material matPelota = Mat("VR_Pelota", new Color(1f, 0.45f, 0.05f), 0.6f);
-        Material matEntrada = Mat("VR_TeleportEntrada", new Color(0.1f, 0.85f, 0.35f), 0.5f, true);
-        Material matDestino = Mat("VR_TeleportDestino", new Color(0.1f, 0.55f, 1f), 0.5f, true);
 
         // --- Mesa ---
         const float altoMesa = 0.85f;
@@ -222,7 +226,7 @@ public static class VecindarioVRSetup
         // Actividad 2.1 · Agarre y liberación básica (Lata)
         // ==================================================================
         GameObject g21 = Grupo("Grab Actividad 2 1", zona.transform);
-        Vector3 posLata = zona.transform.TransformPoint(new Vector3(-0.8f, 0f, 0f));
+        Vector3 posLata = zona.transform.TransformPoint(new Vector3(XLata, 0f, 0f));
         posLata.y = topeMesa;
         GameObject lata = Modelo(RutaLata, "Lata", 0.13f * K, true, PrimitiveType.Cylinder, matPelota, g21.transform,
             posLata, rotZona, out _);
@@ -230,13 +234,14 @@ public static class VecindarioVRSetup
         grabLata.movementType = XRBaseInteractable.MovementType.Kinematic;
         grabLata.throwOnDetach = false; // cae por gravedad sin heredar la velocidad de la mano
         Reaparecer(lata);
-        Etiqueta(g21.transform, "2.1 Agarre\n(Lata)", posLata + Vector3.up * 0.9f * K, rotZona);
+        Etiqueta(g21.transform, "Agarre\n(Lata)", new Vector3(posLata.x, topeMesa + AltoEtiquetaMesa * K, posLata.z), rotZona,
+            AnchoEtiquetaMesa);
 
         // ==================================================================
         // Actividad 2.2 · Lanzamiento con trayectoria (Pelota)
         // ==================================================================
         GameObject g22 = Grupo("Throw Actividad 2 2", zona.transform);
-        Vector3 posPelota = zona.transform.TransformPoint(new Vector3(-0.1f, 0f, 0f));
+        Vector3 posPelota = zona.transform.TransformPoint(new Vector3(XPelota, 0f, 0f));
         posPelota.y = topeMesa + 0.07f * K;
         GameObject pelota = Primitiva(PrimitiveType.Sphere, "Pelota", g22.transform, posPelota, rotZona,
             Vector3.one * 0.14f, matPelota);
@@ -250,7 +255,8 @@ public static class VecindarioVRSetup
         grabPelota.throwVelocityScale = 1.0f;       // súbelo a 1.2 si quieres lanzamientos más fuertes
         grabPelota.throwAngularVelocityScale = 1.0f;
         Reaparecer(pelota);
-        Etiqueta(g22.transform, "2.2 Lanzamiento\n(Pelota)", posPelota + Vector3.up * 0.85f * K, rotZona);
+        Etiqueta(g22.transform, "Lanzamiento\n(Pelota)", new Vector3(posPelota.x, topeMesa + AltoEtiquetaMesa * K, posPelota.z),
+            rotZona, AnchoEtiquetaMesa);
 
         // ==================================================================
         // Actividad 2.3 · Acoplamiento por Socket (Bolsa → Bote de basura)
@@ -262,7 +268,7 @@ public static class VecindarioVRSetup
             g23.transform, posBote, rotZona, out _);
         float topeBote = Limites(bote).max.y;
 
-        Vector3 posBolsa = zona.transform.TransformPoint(new Vector3(0.65f, 0f, 0f));
+        Vector3 posBolsa = zona.transform.TransformPoint(new Vector3(XBolsa, 0f, 0f));
         posBolsa.y = topeMesa;
         GameObject bolsa = Modelo(RutaBolsa, "Bolsa de basura", 0.5f * K, true, PrimitiveType.Sphere, matPedestal,
             g23.transform, posBolsa, rotZona, out Vector3 pivoteBolsa);
@@ -282,7 +288,8 @@ public static class VecindarioVRSetup
         XRSocketInteractor socket = socketPunto.AddComponent<XRSocketInteractor>();
         socket.attachTransform = socketPunto.transform;
         socket.showInteractableHoverMeshes = true;
-        Etiqueta(g23.transform, "2.3 Socket\nBolsa → Bote", new Vector3(posBote.x, topeBote + 0.9f * K, posBote.z), rotZona);
+        Etiqueta(g23.transform, "Bolsa → Bote", new Vector3(posBote.x, topeBote + 0.9f * K, posBote.z), rotZona,
+            AnchoEtiquetaSocket);
 
         // ==================================================================
         // Actividad 2.4 · Pulsador con alarma
@@ -324,53 +331,10 @@ public static class VecindarioVRSetup
         {
             pokeDirection = PokeAxis.NegativeY
         });
-        Etiqueta(g24.transform, "2.4 Botón\ncon alarma", posBoton + Vector3.up * (altoPedestal + 0.75f) * K, rotZona);
+        Etiqueta(g24.transform, "Botón\ncon alarma", posBoton + Vector3.up * (altoPedestal + 0.75f) * K, rotZona,
+            AnchoEtiquetaBoton);
 
-        // ==================================================================
-        // Actividad 3 · Teletransporte entre plataformas
-        // ==================================================================
-        int capaTeleport = InteractionLayerMask.GetMask("Teleport");
-        if (capaTeleport == 0) capaTeleport = 1 << 31; // capa 31 = "Teleport" en los Starter Assets
-
-        GameObject g3 = Grupo("Teleport Actividad 3", zona.transform);
-
-        // Plataforma de entrada
-        Vector3 posEntrada = EnSuelo(zona.transform, new Vector3(-3.8f, 0f, -2.2f));
-        GameObject entrada = new GameObject("Teleport Entrada");
-        entrada.transform.SetParent(g3.transform, false);
-        entrada.transform.SetPositionAndRotation(posEntrada, rotZona);
-        BoxCollider triggerEntrada = entrada.AddComponent<BoxCollider>();
-        triggerEntrada.isTrigger = true;
-        triggerEntrada.center = new Vector3(0f, 1f, 0f);
-        triggerEntrada.size = new Vector3(1.4f, 2f, 1.4f);
-        PlataformaVisual(entrada.transform, posEntrada, rotZona, matEntrada);
-        TeleportationAnchor anclaEntrada = entrada.AddComponent<TeleportationAnchor>();
-        anclaEntrada.interactionLayers = capaTeleport;
-        VRPlatformTeleporter teletransportador = entrada.AddComponent<VRPlatformTeleporter>();
-        teletransportador.playerTag = "Player";
-        Etiqueta(g3.transform, "3 Teletransporte\n(párate aquí)", posEntrada + Vector3.up * 1.6f * K, rotZona);
-
-        // Plataforma de destino: un lugar despejado a unos metros de la zona.
-        Vector3 posDestino = BuscarDestino(centroZona, dir, ignorar);
-        GameObject destino = new GameObject("Teleport Destino");
-        Undo.RegisterCreatedObjectUndo(destino, "Crear destino");
-        destino.transform.SetParent(g3.transform, false);
-        Quaternion mirarZona = Quaternion.LookRotation(Plano(centroZona - posDestino));
-        destino.transform.SetPositionAndRotation(posDestino, mirarZona);
-        PlataformaVisual(destino.transform, posDestino, mirarZona, matDestino);
-
-        GameObject spawn = new GameObject("Target_SpawnPoint");
-        spawn.transform.SetParent(destino.transform, false);
-        spawn.transform.SetPositionAndRotation(posDestino + Vector3.up * 0.06f * K, mirarZona);
-
-        TeleportationAnchor anclaDestino = destino.AddComponent<TeleportationAnchor>();
-        anclaDestino.teleportAnchorTransform = spawn.transform;
-        anclaDestino.interactionLayers = capaTeleport;
-        teletransportador.destinationPoint = spawn.transform;
         QuitarCollidersTemporales(temporales);
-        // Legible desde el lado de la zona de prácticas.
-        Etiqueta(destino.transform, "Destino", posDestino + Vector3.up * 1.6f * K,
-            Quaternion.LookRotation(-Plano(centroZona - posDestino)));
 
         // ==================================================================
         // Jugador VR, Interaction Manager y simulador
@@ -594,7 +558,11 @@ public static class VecindarioVRSetup
         return b;
     }
 
-    internal static void Etiqueta(Transform padre, string texto, Vector3 pos, Quaternion rot)
+    /// <summary>
+    /// Texto flotante que se lee de frente al mirar en la dirección de 'rot'.
+    /// Con 'ancho' > 0 el tamaño de letra se ajusta solo para no salirse de ese ancho (y no encimarse con otros).
+    /// </summary>
+    internal static TextMeshPro Etiqueta(Transform padre, string texto, Vector3 pos, Quaternion rot, float ancho = 0f)
     {
         GameObject go = new GameObject("Etiqueta");
         go.transform.SetParent(padre, false);
@@ -605,6 +573,15 @@ public static class VecindarioVRSetup
         tmp.alignment = TextAlignmentOptions.Center;
         tmp.color = Color.white;
         tmp.rectTransform.sizeDelta = new Vector2(2.2f, 0.8f);
+        if (ancho > 0f)
+        {
+            tmp.textWrappingMode = TextWrappingModes.NoWrap;
+            tmp.enableAutoSizing = true;
+            tmp.fontSizeMax = 2.0f;
+            tmp.fontSizeMin = 0.8f;
+            tmp.rectTransform.sizeDelta = new Vector2(ancho, 0.6f);
+        }
+        return tmp;
     }
 
     internal static Vector3 EnSuelo(Transform zona, Vector3 local)
@@ -723,24 +700,6 @@ public static class VecindarioVRSetup
             return false;
         }
         return true;
-    }
-
-    internal static Vector3 BuscarDestino(Vector3 centroZona, Vector3 dir, HashSet<Collider> ignorar)
-    {
-        foreach (float dist in new[] { 15f * Escala, 20f * Escala, 11f * Escala })
-        {
-            foreach (float ang in new[] { 0f, 45f, -45f, 90f, -90f, 135f, -135f })
-            {
-                Vector3 p = centroZona + Quaternion.Euler(0f, ang, 0f) * dir * dist;
-                p.y = Suelo(p);
-                if (Despejado(p, new Vector3(1.2f, 0.9f, 1.2f) * Escala, Quaternion.identity, ignorar)) return p;
-            }
-        }
-
-        Vector3 r = centroZona + dir * 15f * Escala;
-        r.y = Suelo(r);
-        Debug.LogWarning("[Vecindario VR] No encontré un lugar libre para 'Teleport Destino'; muévelo manualmente si queda dentro de algo.");
-        return r;
     }
 
     internal static Vector3 Plano(Vector3 v)
