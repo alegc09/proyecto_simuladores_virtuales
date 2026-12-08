@@ -163,7 +163,7 @@ public static class VecindarioNPCs
     /// Por si el modelo aún trae cámaras, luces, micrófonos o colisiones (por ejemplo, de una exportación
     /// de Blender): se quitan del NPC para que no tomen la vista del jugador ni cambien la iluminación.
     /// </summary>
-    private static void QuitarExtras(GameObject inst)
+    internal static void QuitarExtras(GameObject inst)
     {
         bool hay = inst.GetComponentsInChildren<Camera>(true).Length > 0 ||
                    inst.GetComponentsInChildren<Light>(true).Length > 0 ||
@@ -347,7 +347,7 @@ public static class VecindarioNPCs
     /// Circuito cerrado por las calles que pasa frente a las casas (vecino más cercano), desplazado a la
     /// orilla derecha de la calle (por fuera, como banqueta, si hay lugar; si no, pegado a la orilla).
     /// </summary>
-    private static List<Vector3> Circuito(out string error)
+    internal static List<Vector3> Circuito(out string error)
     {
         error = null;
         Physics.SyncTransforms();

@@ -86,6 +86,7 @@ public class ViajeEcoBus : MonoBehaviour
     private IEnumerator Viaje(Transform jugador)
     {
         EnViaje = true;
+        EsquivarVehiculos.Registrar(bus); // los NPCs se apartan a su paso
         estacion.NotificarProgreso();
         HUDAxo.Instancia?.QuitarObjetivo();
         if (timbre != null) timbre.Play();
@@ -120,6 +121,7 @@ public class ViajeEcoBus : MonoBehaviour
         jugador.rotation = Quaternion.Euler(0f, jugador.eulerAngles.y, 0f);
 
         DesbloquearJugador();
+        EsquivarVehiculos.Quitar(bus);
         EnViaje = false;
         estacion.Completar();
     }

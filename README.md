@@ -30,9 +30,15 @@ guiado por **Axo**, un ajolote que narra con voz sintética y subtítulos.
 
 
 ### Con un visor real
-1. En **Edit > Project Settings > XR Plug-in Management**, activa **OpenXR** en la pestaña de PC.
-2. En **OpenXR**, agrega el perfil de interacción de tu visor (por ejemplo, *Oculus Touch Controller Profile*).
-3. Desactiva el objeto **XR Interaction Simulator** de la escena.
+El proyecto ya trae **OpenXR** activo en la pestaña de PC (*Initialize XR on Startup*) y los perfiles de los controles
+*Oculus Touch*, *Meta Quest Touch Plus* y *Meta Quest Touch Pro*. Si faltara algo, usa **Vecindario VR > Activar OpenXR para visores Oculus-Quest**.
+1. En la PC instala la app **Meta Quest Link** y, en *Ajustes > General*, márcala como **runtime de OpenXR activo**
+   (si el runtime activo es SteamVR y no detecta el visor, Unity no muestra nada en las gafas).
+2. Conecta el visor con cable (Link) o Air Link **antes** de dar Play.
+3. Desactiva el objeto **XR Interaction Simulator** de la escena y, en *Project Settings > XR Interaction Toolkit*,
+   la opción que crea el simulador automáticamente (si no, el simulador toma el control en lugar del visor).
+4. Abre directamente `Vecindario.unity`: las escenas del menú (MenuDeInicio, Instrucciones…) todavía usan una
+   interfaz de pantalla que no se ve dentro del visor.
 
 ### Volver al juego de escritorio (ajolote)
 Usa el menú **Vecindario VR > Usar jugador de escritorio (ajolote)**. Para regresar a VR: **Vecindario VR > Usar jugador VR (XR Origin)**.
@@ -129,6 +135,12 @@ Las mecánicas, las estaciones y los caminos se generan automáticamente con est
 | **6. Poner paneles solares en casas** | Coloca el panel solar (`Assets/solar-panel`) sobre el techo de algunas casas, siguiendo su inclinación. Usa las casas seleccionadas en Hierarchy o, si no hay, una sí y una no (House1, House3…). Volver a usarlo reemplaza los paneles |
 | **7. NPCs caminando por el vecindario** | Con personajes de Mixamo (FBX *With Skin*, animación *Walking* con *In Place*): los configura como Humanoid, les pone sus texturas y los hace caminar en circuito por la orilla de las calles. Usa los FBX seleccionados en Project o todos los `*_Walking.fbx`. Volver a usarlo reemplaza a los NPCs |
 | **8. Ajustar tamaño de casas y objetos** | Mide casas y objetos del pueblo en metros "humanos" (el jugador está a escala ×5) y los ajusta a una altura realista (casas de 5 a 8 m, postes 5 m, botes 1 m…). Muestra la lista antes de aplicar y vuelve a acomodar los paneles solares |
+| **8. Agregar NPCs nuevos, casas, perrito y auto** | Coloca los modelos agregados después (ver sección 7): NPCs caminando, trotando, saludando, sentado y dando vueltas; un perrito que acompaña a un NPC; 3 casas low poly y un auto. Todo queda en `Modelos nuevos` |
+| **9. Corregir texturas blancas y el perrito** | Reasigna las texturas de la casa low poly, extrae las texturas que vienen dentro de los FBX de Mixamo y rehace el perrito con su pose de caminar |
+| **10. Ampliar: más casas, autos, NPCs, perritos y árboles** | Hasta 10 casas más (alternando la low poly y las del HousePack), autos junto a ellas, 5 NPCs más (dos con perrito), 2 NPCs saludando y 150 árboles solo sobre el pasto. Todo queda en `Vecindario ampliado` |
+| **11. Corregir árboles, perritos y Lara** | Apaga las partículas de hojas de los árboles, rehace todos los perritos con la animación compartida y simplifica el material de Lara |
+| **12. Corregir viento de los árboles y cambiar a Lara** | Quita *static batching* a los árboles nuevos y reemplaza los NPCs de Lara por Frieren y NPC_Walk |
+| **Activar OpenXR para visores Oculus-Quest** | Activa OpenXR en PC con *Initialize XR on Startup* y los perfiles de controles Touch |
 | **Corregir zona de prácticas y estación 1** | Aplica a la escena ya armada: etiquetas de la práctica sin números y sin encimarse, quita el teletransporte (recalcula las flechas a la estación 1) y gira los botes de colores para que su texto mire al jugador |
 | **Revisar validación XR** | Lista y corrige las reglas de Project Validation |
 | **Usar jugador VR / de escritorio** | Cambia entre el XR Origin y el ajolote |
@@ -145,6 +157,40 @@ Al crear el recorrido:
 ### 6. Otros ajustes
 - En modo VR se desactivan los atajos **E** (mapa), **Q** (menú) y **R** (volver), porque el simulador usa esas teclas.
 - Los objetos agarrables tienen `ReaparecerSiCae`: si caen bajo el terreno o se alejan mucho, regresan a su lugar.
+
+### 7. Vecindario más vivo: NPCs, perritos, casas, autos y árboles
+**Modelos agregados**
+- Personajes de Mixamo: `Frieren_Walking`, `NPC_Walk`, `Jet_Jogging`, `NPC_Standing Greeting`, `NPC_Sitting` y `Panam_Walk In Circle` (en `Assets/`).
+- `puppy_walking.glb` (perrito), la casa **Low Poly House** (`Assets/Static Soul Studio`) y los autos
+  `toyota-aqua-2025`, `2021_volkswagen_virtus_1.6_msi_highline.glb`, `nissan-skyline-gt-r-r34-speed` y `toyota_verso_s_ractis.glb`.
+
+**Cómo quedaron en la escena** (objetos `Modelos nuevos` y `Vecindario ampliado`)
+- **Caminan** por el mismo circuito de banquetas, repartidos para no amontonarse: Frieren, NPC_Walk y Jet (este trota más rápido, del lado de la calle).
+  Los NPCs de Lara se reemplazaron por otros personajes porque su textura se veía mal.
+- **Perritos:** 3, cada uno camina junto a su dueño (`MascotaSigue`), un poco atrás y a un lado.
+- **En su lugar:** un NPC saluda frente a la salida de la casa del jugador y otros dos frente a casas nuevas; uno espera sentado en la banca
+  de la parada del eco-bus; Panam da vueltas en un claro cerca del parque (su animación ya camina en círculo).
+- **Casas:** se buscan lotes libres junto a las calles, con el frente hacia la calle, sin tapar estaciones, flechas ni el circuito de NPCs.
+  Las del HousePack copian el tamaño y la orientación de la misma casa en la escena; la low poly toma la altura de la casa mediana.
+  Todas tienen colisión.
+- **Autos:** estacionados a un lado de algunas casas nuevas, con el frente hacia la calle.
+- **Árboles:** especies de *Realistic Tree* (URP), de 7 a 13 m, solo donde la capa del terreno es pasto (≥ 60 %), en terreno poco inclinado
+  y lejos de calles, casas, estaciones y caminos.
+- **Vehículos en movimiento:** mientras el eco-bus hace su viaje (y cuando el camión de basura se va), los NPCs y perritos que estén
+  en su camino se apartan (`EsquivarVehiculos`) y luego regresan a su circuito.
+
+**Problemas encontrados y cómo se resolvieron**
+- *Texturas blancas en la casa low poly:* el paquete se copió sin sus `.meta`, así que sus materiales apuntaban a texturas inexistentes. Se reasignaron por carpeta.
+- *Texturas blancas en varios NPCs:* las texturas vienen dentro del FBX; se extrajeron a `VecindarioVR/Personajes/Texturas`.
+- *Perrito con la cabeza al suelo:* la pose de reposo del `.glb` está rota; solo se ve bien cuando la animación mueve sus huesos.
+  Se copió la animación de caminar a `Perrito_Caminar.anim` (en bucle) y se aplica su primer cuadro ya en el editor.
+- *Perritos sin mover las patas:* cada perrito nuevo reemplazaba la animación compartida y los anteriores se quedaban sin ella.
+  Ahora los controladores y la animación se actualizan en su lugar, sin borrarse.
+- *Árboles moviéndose por el mapa:* el shader de los árboles mueve las ramas con viento según la posición de cada vértice; con
+  *static batching* las mallas se combinan en coordenadas del mundo y el viento las desplaza. Los árboles nuevos **no** deben marcarse como estáticos.
+  También se apagaron sus partículas de hojas que caen (a escala ×5 se veían enormes).
+
+> Volver a usar los menús 8 o 10 **reemplaza** `Modelos nuevos` o `Vecindario ampliado` (se pierden los ajustes hechos a mano ahí).
 
 ---
 
@@ -163,10 +209,18 @@ Assets/VecindarioVR/
 │   ├── VecindarioPanelesSolares.cs Paso 6: paneles solares en los techos
 │   ├── VecindarioNPCs.cs           Paso 7: NPCs caminando por las calles
 │   ├── VecindarioEscalas.cs        Paso 8: tamaño realista de casas y objetos
+│   ├── VecindarioModelosNuevos.cs  Paso 8: NPCs nuevos, perrito, casas low poly y auto
+│   ├── VecindarioCorregirModelos.cs Paso 9: texturas blancas y perrito
+│   ├── VecindarioAmpliar.cs        Paso 10: más casas, autos, NPCs, perritos y árboles
+│   ├── VecindarioCorregir2.cs      Paso 11: partículas de árboles, perritos y material de Lara
+│   ├── VecindarioCorregir3.cs      Paso 12: viento de los árboles y reemplazo de Lara
+│   ├── VecindarioActivarOpenXR.cs  OpenXR y perfiles de controles para Oculus/Quest
 │   └── VecindarioValidacionXR.cs   Revisión de Project Validation
 ├── Scripts/
 │   ├── VRPlatformTeleporter.cs     Teletransporte por plataforma (ya no se usa en la zona de prácticas)
 │   ├── NPCCaminante.cs             NPC que recorre un circuito con la animación de caminar
+│   ├── MascotaSigue.cs             Perrito que camina junto a su dueño
+│   ├── EsquivarVehiculos.cs        NPCs y perritos se apartan del eco-bus y del camión en movimiento
 │   ├── ReaparecerSiCae.cs
 │   ├── EscalaJugadorVR.cs          Escala ×5 del jugador VR
 │   └── Recorrido/                  Axo, HUD, estaciones y actividades
@@ -184,6 +238,7 @@ Assets/VecindarioVR/
 │   ├── guion.json                  Textos de Axo y letreros
 │   └── Voces/                      Audios generados (.wav)
 ├── Materiales/                     Materiales creados por las herramientas
+├── Personajes/                     Animator Controllers de los NPCs, animación del perrito y texturas extraídas
 └── LEEME.md                        Notas técnicas de la zona de prácticas
 Herramientas/GenerarVocesAxo.ps1    Generador de voces (Windows)
 ```

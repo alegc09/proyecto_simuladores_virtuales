@@ -23,8 +23,13 @@ public class NPCCaminante : MonoBehaviour
     [Tooltip("Velocidad con la que la animación se ve natural (para ajustar el paso a la velocidad real).")]
     public float velocidadAnimacion = 6.5f;
 
+    [Tooltip("Distancia (m del mundo) que guarda con los vehículos en movimiento (eco-bus, camión).")]
+    public float margenVehiculos = 5f;
+
     private int siguiente;
     private Animator animator;
+    private Vector3 posCamino; // dónde va en el circuito (sin el desvío para esquivar vehículos)
+    private Vector3 esquiva;
 
     private void Start()
     {
@@ -41,6 +46,7 @@ public class NPCCaminante : MonoBehaviour
         }
         int i0 = ((indiceInicial % puntos.Length) + puntos.Length) % puntos.Length;
         transform.position = puntos[i0];
+        posCamino = puntos[i0];
         siguiente = (i0 + 1) % puntos.Length;
         Vector3 dir = Plano(puntos[siguiente] - puntos[i0]);
         if (dir != Vector3.zero) transform.rotation = Quaternion.LookRotation(dir);
@@ -49,7 +55,7 @@ public class NPCCaminante : MonoBehaviour
     private void Update()
     {
         float avance = velocidad * Time.deltaTime;
-        Vector3 pos = transform.position;
+        Vector3 pos = posCamino;
 
         // Avanzar (puede pasar por varios puntos en un cuadro si están muy juntos).
         for (int vueltas = 0; avance > 0f && vueltas <= puntos.Length; vueltas++)
@@ -69,7 +75,12 @@ public class NPCCaminante : MonoBehaviour
                 avance = 0f;
             }
         }
-        transform.position = pos;
+        posCamino = pos;
+
+        // Hacerse a un lado si viene el eco-bus o el camión.
+        Vector3 apartarse = EsquivarVehiculos.Empuje(pos, margenVehiculos, 12f * margenVehiculos);
+        esquiva = Vector3.MoveTowards(esquiva, apartarse, Mathf.Max(velocidad * 4f, 20f) * Time.deltaTime);
+        transform.position = pos + esquiva;
 
         Vector3 hacia = Plano(puntos[siguiente] - pos);
         if (hacia != Vector3.zero)

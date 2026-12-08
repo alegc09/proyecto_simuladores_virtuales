@@ -23,6 +23,7 @@ public class CamionSeVa : MonoBehaviour
     {
         if (bocina != null) bocina.Play();
         yield return new WaitForSeconds(1f);
+        EsquivarVehiculos.Registrar(transform); // los NPCs se apartan a su paso
         Vector3 desde = transform.position;
         Vector3 dir = direccion.sqrMagnitude > 0.001f ? direccion.normalized : transform.forward;
         Vector3 hasta = desde + dir * distancia;
@@ -32,6 +33,7 @@ public class CamionSeVa : MonoBehaviour
             transform.position = Vector3.Lerp(desde, hasta, k * k); // arranca despacio
             yield return null;
         }
+        EsquivarVehiculos.Quitar(transform);
         gameObject.SetActive(false);
     }
 }
