@@ -262,3 +262,5 @@ Si después las flechas atraviesan algo, vuelve a ejecutar el menú 3, o ajusta 
 
 ### Ajustar la velocidad al caminar
 Selecciona **XR Origin (XR Rig)** y cambia **Multiplicador Velocidad** en el componente *Escala Jugador VR*.
+#   p r o y e c t o _ s i m u l a d o r e s _ v i r t u a l e s  
+ 
